@@ -33,7 +33,7 @@ jobs:
 
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Show Android NDK environment
         run: |
@@ -55,7 +55,7 @@ jobs:
           cmake --build out/client -j"$(nproc)"
 
       - name: Upload userspace client
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: userspace-arm64-v8a
           path: |
@@ -93,7 +93,7 @@ jobs:
 
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Show build environment
         working-directory: driver
@@ -169,7 +169,7 @@ jobs:
           ls -la "$OUT"
 
       - name: Upload ${{ env.DRIVER_NAME }}-${{ matrix.kmi }}.ko
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: ${{ env.DRIVER_NAME }}-${{ matrix.kmi }}.ko
           path: out/${{ env.DRIVER_NAME }}-${{ matrix.kmi }}.ko
